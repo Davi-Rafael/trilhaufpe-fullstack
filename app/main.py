@@ -62,7 +62,11 @@ def create_event(event: EventInput):
 @app.delete("/events/{event_id}", status_code=204)
 def delete_event(event_id: int):
     # TODO 4: apague o evento. A resposta 204 não tem corpo.
+    found = False
     for i in events.keys():
         if i == event_id:
-            events.pop(event_id)
-    raise HTTPException(status_code=404, detail="Evento não encontrado") # Se ele não existir, responda 404 com detail="Evento não encontrado".
+            found = True
+    if found:
+        events.pop(event_id)
+    else:
+        raise HTTPException(status_code=404, detail="Evento não encontrado") # Se ele não existir, responda 404 com detail="Evento não encontrado".
